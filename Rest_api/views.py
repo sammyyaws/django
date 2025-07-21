@@ -18,3 +18,13 @@ def Rest(request):
             serial.save()
             return response.Response(serial.data,status=status.HTTP_201_CREATED)
         return response.Response(serial.errors,status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(["GET"])
+def RestSingle(request,pk):
+   try:
+       GetSingleData=Data1.objects.get(pk=pk)
+   except Data1.DoesNotExist:
+         return response.Response(status=status.HTTP_404_NOT_FOUND )
+   if request.method =="GET":
+       serial=Data1Serializer(GetSingleData)
+       return response.Response(serial.data,status=status.HTTP_200_OK)
