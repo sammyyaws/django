@@ -5,6 +5,9 @@ from Rest_api.serializers import Data1Serializer
 from rest_framework import response
 from rest_framework.decorators import api_view
 from rest_framework import status
+from rest_framework.views import APIView
+from Rest_api.serializers import EmployeeSerializer
+from  Employee.models import EmpData
 
 @api_view(["GET","POST"])
 def Rest(request):
@@ -38,3 +41,16 @@ def RestSingle(request,pk):
    elif request.method=="DELETE":
        Data1.delete()
        return response.Response(status=status.HTTP_204_NO_CONTENT)
+   
+
+class Employee(APIView):
+    def GET(self,request):
+     employeedata=EmpData.objects.all().values()
+     serializer=EmployeeSerializer(employeedata,many=True)
+     return response.Response(serializer.data,status=status.HTTP_200_OK)
+    def POST(self, request):
+        serializer=EmployeeSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            response.Response(status=status.HTTP_200_OK)
+        response.Response(status=status.HTTP_400_BAD_REQUEST)
